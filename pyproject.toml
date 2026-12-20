@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "batchbrief"
+version = "0.1.0"
+description = "Offline request planning for paginated search jobs sharing one API quota"
+requires-python = ">=3.11"
+readme = "README.md"
+license-files = ["NOTICE.txt"]
+
+[project.optional-dependencies]
+mcp = ["mcp==1.30.0"]
+
+[project.scripts]
+batchbrief = "batchbrief.cli:main"
+batchbrief-mcp = "batchbrief.server:main"
+
+[tool.setuptools]
+packages = ["batchbrief"]
+
+[project.urls]
+Repository = "https://github.com/natezhn/batchbrief"
+Issues = "https://github.com/natezhn/batchbrief/issues"

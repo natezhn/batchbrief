@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.natezhn/batchbrief",
+  "title": "BatchBrief",
+  "description": "Plan paginated GitHub and Stack Exchange search jobs against one shared API request budget.",
+  "repository": {
+    "url": "https://github.com/natezhn/batchbrief",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/natezhn/batchbrief/releases/download/v0.1.0/batchbrief.mcpb",
+      "fileSha256": "cad3c1aa49cf9c289a9008bd033aaa91e4f7c6d183275bbd1a9bc5db31af1461",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
