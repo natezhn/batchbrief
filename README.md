@@ -4,6 +4,35 @@
 
 Runs locally with no credentials, retries, telemetry or network calls during planning. Designed for a single orchestrator splitting a shared budget. It cannot reserve capacity across independent workers.
 
+## Plan paginated searches under an API rate limit
+
+[Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.natezhn%2Fbatchbrief/versions/latest) · [Release and checksums](https://github.com/natezhn/batchbrief/releases/tag/v0.1.0) · [Agent Skill](skills/batchbrief/SKILL.md)
+
+Choose one client setup below. Both use [uv](https://docs.astral.sh/uv/) to launch the local MCP server. Initial setup downloads the published wheel and dependencies.
+
+**Codex**
+
+```sh
+codex mcp add batchbrief -- uvx --from 'batchbrief[mcp] @ https://github.com/natezhn/batchbrief/releases/download/v0.1.0/batchbrief-0.1.0-py3-none-any.whl' batchbrief-mcp
+```
+
+**Claude Code**
+
+```sh
+claude mcp add --transport stdio batchbrief -- uvx --from 'batchbrief[mcp] @ https://github.com/natezhn/batchbrief/releases/download/v0.1.0/batchbrief-0.1.0-py3-none-any.whl' batchbrief-mcp
+```
+
+**Optional Agent Skill**
+
+The [skill](skills/batchbrief/SKILL.md) explains when to use `plan_batch`, how to interpret the result and how to run a CLI example without configuring MCP. Review the instructions before installing.
+
+```sh
+npx skills add natezhn/batchbrief --skill batchbrief
+```
+
+The third-party [skills CLI](https://skills.sh/docs/faq) collects anonymous installation metrics by default. Set `DISABLE_TELEMETRY=1` to opt out. BatchBrief sends no usage data.
+
+
 ## Use with an MCP client
 
 Download [batchbrief.mcpb](https://github.com/natezhn/batchbrief/releases/download/v0.1.0/batchbrief.mcpb) and open it in a client supporting MCPB 0.4 with the uv runtime. Initial setup downloads dependencies. For other stdio clients, use this configuration with [uv](https://docs.astral.sh/uv/) installed.
@@ -68,3 +97,8 @@ Job IDs start at one and reference original input order. Keep the same page size
 Rules checked December 20, 2026. [GitHub search](https://docs.github.com/en/rest/search/search), [GitHub throttling](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api), [Stack Exchange paging](https://api.stackexchange.com/docs/paging), [anonymous access](https://api.stackexchange.com/docs), [method backoff](https://api.stackexchange.com/docs/throttle).
 
 [Report an issue](https://github.com/natezhn/batchbrief/issues/new) with synthetic counts, expected behavior and actual results. Omit credentials and private query details. See [usage terms](NOTICE.txt).
+
+## Related local tools
+
+- [WheelBrief](https://github.com/natezhn/wheelbrief) · Check Python wheel compatibility before a dependency upgrade
+- [BucketBrief](https://github.com/natezhn/bucketbrief) · Compare Cloudflare R2 and Backblaze B2 storage costs
