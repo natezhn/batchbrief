@@ -20,7 +20,7 @@ async def main():
                 arguments={"provider": "github_search", "targets": [450, 50, 150, 40]},
             )
             assert not result.isError
-            data = result.structuredContent
+            data = result.structuredContent or json.loads(result.content[0].text)
             assert (data["requests"], data["baseline_requests"]) == (9, 24)
             assert data["allocate"] == 0
             print("Public installation, MCP discovery and README example passed")
